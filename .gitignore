@@ -1,0 +1,16 @@
+node_modules/
+data/
+events/
+outputs/
+app
+app.js
+*.bak*
+.env
+.env.*
+!.env.example
+token*.json
+login-pending*.json
+*.db
+*.db-shm
+*.db-wal
+*.part
