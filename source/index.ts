@@ -2,7 +2,7 @@
 /** kawaii-health —— 睡眠 + 进食记录与周报（SQLite）
  *  用法：bun app.js <group> <cmd> [--key value]
  */
-import { openDb } from "./src/db.ts";
+import { openDb, DEFAULT_DB } from "./src/db.ts";
 import { cmdSleepAdd, cmdSleepImport, listSleep, cmdSleepPull, cmdMetricQuery } from "./src/sleep.ts";
 import { cmdMealAdd, cmdMealImport, listMeals, cmdMealEdit, cmdMealRm } from "./src/meal.ts";
 import { buildReportData, renderReport } from "./src/report.ts";
@@ -25,7 +25,7 @@ const HELP = `kawaii-health —— 睡眠 + 进食记录与周报
 
   bun app.js report [--days 7] [--json]
 
-环境变量：HEALTH_DB 覆盖数据库路径（默认 /opt/data/workspace/anya/.data/health.db）
+环境变量：HEALTH_DB 覆盖数据库路径（默认 ~/.kawaii-health/health.db）
 `;
 
 function main() {
@@ -103,7 +103,7 @@ function main() {
   }
 
   if (group === "init") {
-    process.stdout.write("数据库已就绪：" + (process.env.HEALTH_DB ?? "/opt/data/workspace/anya/.data/health.db") + "\n");
+    process.stdout.write("数据库已就绪：" + (process.env.HEALTH_DB ?? DEFAULT_DB) + "\n");
     return;
   }
 

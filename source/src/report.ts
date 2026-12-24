@@ -8,7 +8,7 @@ import {
 } from "./util.ts";
 
 export const TARGET_WAKE = "09:30";   // 目标起床时间（可改）
-export const TARGET_KCAL = 2100;      // 21 岁男性日常需求中值（糙算）
+export const TARGET_KCAL = 2100;      // 成年人日常需求中值（糙算，可改）
 const WD = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
 function weekday(date: string): string {

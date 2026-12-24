@@ -2,8 +2,9 @@
 import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { homedir } from "node:os";
 
-export const DEFAULT_DB = "/opt/data/workspace/anya/.data/health.db";
+export const DEFAULT_DB = `${homedir()}/.kawaii-health/health.db`;
 
 export const SCHEMA = `
 CREATE TABLE IF NOT EXISTS sleep (

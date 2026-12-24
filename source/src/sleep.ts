@@ -114,7 +114,7 @@ export function cmdSleepAdd(db: Database, o: Record<string, string | boolean>) {
 
 /** 小米健康桥接脚本目录（可用 MI_BRIDGE_DIR 覆盖，便于测试） */
 const BRIDGE_DIR =
-  process.env.MI_BRIDGE_DIR || "/opt/data/workspace/anya/tools/mi_fitness_data_bridge";
+  process.env.MI_BRIDGE_DIR || `${process.env.HOME ?? "."}/.kawaii-health/mi_fitness_data_bridge`;
 
 /**
  * 调用 Python 桥接脚本并取出末尾的 JSON 行。
